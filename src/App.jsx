@@ -1,15 +1,33 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Items } from "./Items.jsx";
-import { ItemDetail } from "./ItemDetail.jsx";
+import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import Login from "./components/Login.jsx";
+import Logout from "./components/ Logout.jsx";
+import Profile from "./components/Profile.jsx";
+import RequireAuth from "./middleware/RequireAuth";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Items />} />
-        <Route path="/items/:id" element={<ItemDetail />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+
+      <Route
+        path="/profile"
+        element={
+          <RequireAuth>
+            <Profile />
+          </RequireAuth>
+        }
+      />
+
+      <Route
+        path="/logout"
+        element={
+          <RequireAuth>
+            <Logout />
+          </RequireAuth>
+        }
+      />
+    </Routes>
   );
 }
 
